@@ -1,19 +1,24 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MyRecipeBook.Application.UseCases.User.Register;
 using Microsoft.AspNetCore.Mvc;
 using MyRecipeBook.Communication.Requests;
 using MyRecipeBook.Communication.Responses;
+using System.Threading.Tasks;
 
 namespace MyRecipeBook.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class UserController : ControllerBase
     {
         [HttpPost]
         [ProducesResponseType(typeof(ResponseRegisteredUserJson), StatusCodes.Status201Created)]
-        public IActionResult Register(RequestRegisterUserJson request)
+        public async Task<IActionResult> Register(
+            [FromServices] IRegisterUserUseCase useCase,
+            [FromBody] RequestRegisterUserJson request)
         {
-            return Created();
+            var result = await useCase.Execute(request);
+
+            return Created(string.Empty, result);
         }
     }
 }
