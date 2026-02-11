@@ -11,5 +11,10 @@
     <Project Path="src/Shared/MyRecipeBook.Communication/MyRecipeBook.Communication.csproj" Id="58924f60-1459-48f2-820a-ce6815f8a41f" />
     <Project Path="src/Shared/MyRecipeBook.Exceptions/MyRecipeBook.Exceptions.csproj" Id="ca8feb30-b21e-466c-8183-58ffef99f677" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" Id="9e67212b-656f-4558-a4f6-541a9962874e" />
+    <Project Path="tests/UseCases.Test/UseCases.Test.csproj" Id="acc7f997-b124-4306-9d9c-963ca991a8a6" />
+    <Project Path="tests/Validator.Test/Validator.Test.csproj" Id="3f7134d9-1fcc-4bb5-864b-de5db6f3c275" />
+    <Project Path="tests/WebApi.Test/WebApi.Test.csproj" Id="e1daf0ad-e149-44b9-af29-fce3415c3308" />
+  </Folder>
 </Solution>
